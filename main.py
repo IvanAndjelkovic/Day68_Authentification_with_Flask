@@ -71,9 +71,14 @@ def logout():
     pass
 
 
-@app.route('/download')
-def download():
-    pass
+@app.route('/download/<path:filename>')
+def download(filename):
+    return send_from_directory(
+        app.static_folder,
+        filename,
+        as_attachment=True
+    )
+    
 
 
 if __name__ == "__main__":
