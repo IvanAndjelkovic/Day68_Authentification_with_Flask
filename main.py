@@ -48,7 +48,7 @@ def register():
         )
         db.session.add(new_user)
         db.session.commit()
-        return redirect(url_for('secrets'))
+        return redirect(url_for('secrets', name=request.form["name"]))
 
     return render_template("register.html")
 
@@ -60,9 +60,10 @@ def login():
     return render_template("login.html")
 
 
-@app.route('/secrets')
-def secrets():
-    return render_template("secrets.html")
+@app.route('/secrets/<name>')
+def secrets(name):
+
+    return render_template("secrets.html", name=name)
 
 
 @app.route('/logout')
