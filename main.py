@@ -41,9 +41,16 @@ def home():
 @app.route('/register', methods=["GET","POST"])
 def register():
     if request.method=="POST":
+        # Hashing and salting the password entered by the user 
+        hash_and_salted_password = generate_password_hash(
+            request.form.get('password'),
+            method='pbkdf2:sha256',
+            salt_length=8
+        )
+        # Storing the hashed password in our database
         new_user = User(
             email=request.form["email"],
-            password=request.form["password"],
+            password=hash_and_salted_password,
             name=request.form["name"]
         )
         db.session.add(new_user)
@@ -75,8 +82,7 @@ def logout():
 def download(filename):
     return send_from_directory(
         app.static_folder,
-        filename,
-        as_attachment=True
+        filename
     )
     
 
