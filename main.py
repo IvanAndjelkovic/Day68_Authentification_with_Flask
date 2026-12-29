@@ -54,24 +54,30 @@ def home():
 @app.route('/register', methods=["GET","POST"])
 def register():
     if request.method=="POST":
+        #Check if the email already exist
+        user=db.session.execute(db.select(User).where(User.email==request.form["email"])).scalar()
+        if user:
+            flash ("You are already signed up with this email, log in instead")
+            return redirect(url_for("login"))
         # Hashing and salting the password entered by the user 
-        hash_and_salted_password = generate_password_hash(
-            request.form.get('password'),
-            method='pbkdf2:sha256',
-            salt_length=8
-        )
-        # Storing the hashed password in our database
-        new_user = User(
-            email=request.form["email"],
-            password=hash_and_salted_password,
-            name=request.form["name"]
-        )
-        db.session.add(new_user)
-        db.session.commit()
+        else:
+            hash_and_salted_password = generate_password_hash(
+                request.form.get('password'),
+                method='pbkdf2:sha256',
+                salt_length=8
+            )
+            # Storing the hashed password in our database
+            new_user = User(
+                email=request.form["email"],
+                password=hash_and_salted_password,
+                name=request.form["name"]
+            )
+            db.session.add(new_user)
+            db.session.commit()
         # Log in and authenticate user after adding details to database.
-        login_user(new_user)
+            login_user(new_user)
         # Can redirect() and get name from the current_user
-        return redirect(url_for('secrets'))
+            return redirect(url_for('secrets'))
 
     return render_template("register.html")
 
