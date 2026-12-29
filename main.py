@@ -82,13 +82,19 @@ def login():
         log_email=request.form['email']
         Log_pass=request.form['password']
         user=db.session.execute(db.select(User).where(User.email==log_email)).scalar()
+        if not user:
+            flash("That email does not exist, please try again")
+            return redirect(url_for('login'))
+     
     
   
-        if  user and check_password_hash(user.password, Log_pass):
+        if  check_password_hash(user.password, Log_pass):
             login_user(user)
             return redirect(url_for('secrets'))
         else:
-            flash ("Invalid email or password.")
+            flash("Password incorect, please try again")
+            return redirect(url_for('login'))
+    
 
         
 
@@ -118,6 +124,7 @@ def logout():
 
 
 @app.route('/download/<path:filename>')
+@login_required
 def download(filename):
     return send_from_directory(
         app.static_folder,
