@@ -6,12 +6,12 @@ from sqlalchemy import Integer, String
 from flask_login import UserMixin, login_user, LoginManager, login_required, current_user, logout_user
 import os
 from dotenv import load_dotenv
-load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 login_manager = LoginManager()
-print(os.environ.get('SECRET_KEY'))
+
 
 # CREATE DATABASE
 
