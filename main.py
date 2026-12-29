@@ -68,6 +68,9 @@ def register():
         )
         db.session.add(new_user)
         db.session.commit()
+        # Log in and authenticate user after adding details to database.
+        login_user(new_user)
+        # Can redirect() and get name from the current_user
         return redirect(url_for('secrets'))
 
     return render_template("register.html")
@@ -78,7 +81,7 @@ def login():
     if request.method=="POST":
         log_email=request.form['email']
         Log_pass=request.form['password']
-        user=db.session.execute(db.Select(User).where(User.email=="viketbre@gmail.com")).scalar()
+        user=db.session.execute(db.select(User).where(User.email==log_email)).scalar()
     
   
         if  user and check_password_hash(user.password, Log_pass):
